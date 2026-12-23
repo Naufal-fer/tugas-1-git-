@@ -17,7 +17,18 @@ def tampilkan_menu(daftar_menu):
         print(f"{kode}. {item['nama']:<27} {format_rupiah(item['harga']):>12}")
     print('-' * 45)
 
+def simpan_ke_csv(keranjang, total_akhir, persen_diskon, persen_pajak):
+    nama_file = 'laporan_penjualan.csv'
+    file_baru = not os.path.exists(nama_file)
+    waktu = datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
 
+    with open(nama_file, mode='a', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        if file_baru:
+            writer.writerow(['Waktu', 'Nama Menu', 'Harga', 'Jumlah', 'Subtotal', 'Diskon (%)', 'PPN (%)', 'Total Transaksi'])
+        for item in keranjang:
+            writer.writerow([waktu, item['nama'], item['harga'], item['jumlah'], item['subtotal'], persen_diskon, persen_pajak, total_akhir])
+    print(f"\n[OK] Transaksi tersimpan ke {nama_file}")
 def main():
     keranjang = []
     nama_toko = 'MIE AYAM SAFIRNA'
@@ -203,7 +214,7 @@ def main():
     print('=' * 45)
     print(f"{'Terima Kasih Telah Berkunjung!':^45}")
     print('=' * 45)
-
-
+    print('=' * 45)
+    simpan_ke_csv(keranjang, total_akhir, persen_diskon, persen_pajak)
 if __name__ == '__main__':
     main()
